@@ -1,33 +1,129 @@
 <a id="pmskills"></a>
 
-# Product Manager Skills
+# Product Manager Skills: Claude Umbrella Edition
 
-[![GitHub stars](https://img.shields.io/github/stars/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/stargazers) [![GitHub forks](https://img.shields.io/github/forks/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/forks) [![GitHub watchers](https://img.shields.io/github/watchers/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/watchers) [![Contributors](https://img.shields.io/github/contributors/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/graphs/contributors) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
-
-[![Version](https://img.shields.io/badge/version-v0.84-blue?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/releases/latest) ![Skills](https://img.shields.io/badge/skills-77-informational?style=flat-square) [![Last commit](https://img.shields.io/github/last-commit/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/commits/main) [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-5C4EE5?style=flat-square)](https://code.claude.com/docs/en/plugin-marketplaces)
+![Sub-skills](https://img.shields.io/badge/sub--skills-79-informational?style=flat-square) ![Workflows](https://img.shields.io/badge/workflows-9-informational?style=flat-square) ![Claude skill](https://img.shields.io/badge/Claude-one--file%20skill-5C4EE5?style=flat-square) [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE) [![Upstream](https://img.shields.io/badge/upstream-deanpeters%2FProduct--Manager--Skills-blue?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills)
 
 ```text
 ╔════════════════════════════════════════════════════════════════════╗
 ║                                                                    ║
-║   ██████╗ ███╗   ███╗    ███████╗██╗  ██╗██╗██╗     ██╗     ███████╗
-║   ██╔══██╗████╗ ████║    ██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝
-║   ██████╔╝██╔████╔██║    ███████╗█████╔╝ ██║██║     ██║     ███████╗
-║   ██╔═══╝ ██║╚██╔╝██║    ╚════██║██╔═██╗ ██║██║     ██║     ╚════██║
-║   ██║     ██║ ╚═╝ ██║    ███████║██║  ██╗██║███████╗███████╗███████║
-║   ╚═╝     ╚═╝     ╚═╝    ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝
+║   PRODUCT MANAGER SKILLS  ·  CLAUDE UMBRELLA EDITION               ║
 ║                                                                    ║
-║   77 battle-tested skills + 6 command workflows                    ║
-║   Claude Code • Cursor • Codex  • n8n • OpenClaw • and more ...    ║
+║   1 core skill  ·  79 sub-skills  ·  9 workflows                   ║
+║   From idea to market analysis, PRD, design and prototype          ║
 ║                                                                    ║
-║   v0.84 • August 10, 2026 • CC BY-NC-SA 4.0                        ║
+║   Built on Dean Peters' library  ·  CC BY-NC-SA 4.0                ║
 ╚════════════════════════════════════════════════════════════════════╝
 ```
 
-**77 battle-tested PM frameworks, ready for Claude, Codex, ChatGPT, and any agent that can read structured knowledge.**
+**The complete Product Manager Skills library as one Claude skill: 79 proven PM frameworks and 9 guided workflows, extended with UI design, interactive prototyping and market analysis.**
+
+> **Credit.** This is Mizanur Rahman's fork of [Dean Peters' Product Manager Skills](https://github.com/deanpeters/Product-Manager-Skills). The 77 original frameworks and 6 original workflows are Dean Peters' work. This fork packages them as a single Claude skill and adds two sub-skills and three workflows, listed below as **(new)**. Same licence: CC BY-NC-SA 4.0.
+
+**Download the skill:** [`claude-umbrella/dist/product-manager-skills.skill`](claude-umbrella/dist/product-manager-skills.skill) · **Install guide and build details:** [`claude-umbrella/`](claude-umbrella/README.md)
 
 ---
 
-> **About this fork.** This is Mizanur Rahman's fork of [Dean Peters' Product Manager Skills](https://github.com/deanpeters/Product-Manager-Skills); all original frameworks are his work. The fork adds a **one-file Claude skill** that bundles the whole library, two new sub-skills (`ui-design`, `interactive-prototype`) and three workflows (`/design-ui`, `/prototype`, `/idea-to-product`, which includes market analysis in the PRD). See [`claude-umbrella/`](claude-umbrella/README.md) to download and install it. Same licence: CC BY-NC-SA 4.0.
+## How It Is Organised
+
+```text
+product-manager-skills            ← the core skill (one file to install)
+├── SKILL.md                      ← router: index of every workflow and sub-skill
+├── workflows.md                  ← 9 workflows that chain sub-skills end to end
+└── skills/
+    ├── problem-statement/        ← a sub-skill: GUIDE.md, template.md, examples.md
+    ├── prd-development/
+    ├── ui-design/
+    └── … 79 sub-skills in 12 groups
+```
+
+| Layer | What it is | How it is used |
+|---|---|---|
+| **Core skill** | `product-manager-skills`, the one file you install in Claude | Claude reads only its short index first, then opens just the sub-skill or workflow the request needs, so a large library stays fast |
+| **Sub-skills** | 79 single frameworks, each a complete guide with a template and worked examples | Ask by name (“use positioning-statement”) or describe the job (“write a problem statement”) |
+| **Workflows** | 9 multi-step journeys that chain sub-skills and carry each output into the next step | Type the workflow as a slash command, for example `/idea-to-product`, or ask for it in plain words |
+
+---
+
+## Workflows
+
+| Workflow | What it does | Chains these sub-skills | You get |
+|---|---|---|---|
+| [`/discover`](commands/discover.md) | Run a structured discovery flow from problem framing through opportunity mapping and validation planning. | `discovery-process`, `problem-framing-canvas`, `discovery-interview-prep`, `opportunity-solution-tree`, `pol-probe-advisor` | Discovery plan; Prioritized assumptions; Validation experiment backlog |
+| [`/leadership-transition`](commands/leadership-transition.md) | Guide PM to Director to VP/CPO transition planning with role-fit diagnostics and onboarding guidance. | `altitude-horizon-framework`, `director-readiness-advisor`, `vp-cpo-readiness-advisor`, `executive-onboarding-playbook` | Transition diagnosis; Role-readiness plan; 30-60-90 leadership actions |
+| [`/plan-roadmap`](commands/plan-roadmap.md) | Turn strategy and validated opportunities into a sequenced roadmap with clear tradeoffs. | `roadmap-planning`, `epic-hypothesis`, `prioritization-advisor`, `user-story-mapping`, `epic-breakdown-advisor` | Prioritized roadmap; Epic hypotheses; Release slices and sequencing rationale |
+| [`/prioritize`](commands/prioritize.md) | Select what to work on next using the right prioritization method for your context. | `prioritization-advisor`, `feature-investment-advisor`, `acquisition-channel-advisor`, `finance-based-pricing-advisor`, `recommendation-canvas` | Ranked options; Decision rationale; Explicit tradeoffs and follow-up actions |
+| [`/strategy`](commands/strategy.md) | Build product strategy from positioning through opportunity and roadmap decisions. | `product-strategy-session`, `positioning-workshop`, `problem-statement`, `opportunity-solution-tree`, `roadmap-planning` | Strategy narrative; Core strategic choices; Sequenced roadmap direction |
+| [`/write-prd`](commands/write-prd.md) | Create a decision-ready PRD by chaining problem framing, requirements definition, and story scaffolding. | `prd-development`, `problem-statement`, `proto-persona`, `user-story`, `user-story-splitting` | Structured PRD; Core personas and requirements; Initial implementation-ready stories |
+| [`/design-ui`](claude-umbrella/extras/workflows/design-ui.md) **(new)** | Turn a PRD, user stories or an idea into designed pages and app screens with traceability to user needs. | `ui-design`, `user-story-mapping`, `proto-persona`, `positioning-statement` | Screen inventory traced to stories; Key flows and per-screen specs; Visual mockup (design canvas or HTML) |
+| [`/prototype`](claude-umbrella/extras/workflows/prototype.md) **(new)** | Turn a design, PRD or user stories into a clickable, interactive prototype with a usability test script. | `ui-design`, `interactive-prototype`, `discovery-interview-prep` | Learning goals and prototype scope; Interactive HTML prototype (shareable link where publishing is available); Usability test script |
+| [`/idea-to-product`](claude-umbrella/extras/workflows/idea-to-product.md) **(new)** | Go from a Lean Canvas or one-line idea to a problem statement, persona, market analysis, PRD, story map, designed screens and an optional prototype in one guided run. | `problem-statement`, `proto-persona`, `market-landscape-scan`, `tam-sam-som-calculator`, `competitive-research-snapshot`, `positioning-statement`, `prd-development`, `user-story`, `user-story-mapping`, `ui-design`, `interactive-prototype` | Problem statement and proto-persona; Market analysis (landscape, market size, competitors); Positioning statement; MVP PRD; Story map with top MVP stories; Designed screens; Optional clickable prototype |
+
+### Featured: `/idea-to-product`
+
+The full journey from a Lean Canvas or a one-line idea to something you can click, in one guided session:
+
+1. **Frame**: problem statement and proto-persona
+2. **Market analysis**: landscape, TAM/SAM/SOM and top competitors, with sources or labelled assumptions (a lite mode fits live demos)
+3. **Position**: positioning statement grounded in the real alternatives
+4. **Specify**: MVP PRD that includes a Market Analysis section
+5. **Slice**: story map, MVP line and top stories with Gherkin acceptance criteria
+6. **Design**: pages and app screens traced to the stories
+7. **Prototype** (optional): a clickable prototype with presenter helpers and a usability test script
+8. **Wrap up**: what AI produced, what humans decided, and which assumptions to validate with real customers
+
+---
+
+## Sub-skills by Group
+
+| Group | Count | Sub-skills |
+|---|---|---|
+| **Discovery and customer research** | 15 | [`discovery-process`](skills/discovery-process/SKILL.md), [`discovery-interview-prep`](skills/discovery-interview-prep/SKILL.md), [`opportunity-solution-tree`](skills/opportunity-solution-tree/SKILL.md), [`jobs-to-be-done`](skills/jobs-to-be-done/SKILL.md), [`proto-persona`](skills/proto-persona/SKILL.md), [`customer-journey-map`](skills/customer-journey-map/SKILL.md), [`customer-journey-mapping-workshop`](skills/customer-journey-mapping-workshop/SKILL.md), [`voice-of-customer-miner`](skills/voice-of-customer-miner/SKILL.md), [`problem-framing-canvas`](skills/problem-framing-canvas/SKILL.md), [`problem-statement`](skills/problem-statement/SKILL.md), [`lean-ux-canvas`](skills/lean-ux-canvas/SKILL.md), [`storyboard`](skills/storyboard/SKILL.md), [`pol-probe`](skills/pol-probe/SKILL.md), [`pol-probe-advisor`](skills/pol-probe-advisor/SKILL.md), [`derisk-measurement-advisor`](skills/derisk-measurement-advisor/SKILL.md) |
+| **Strategy and positioning** | 12 | [`product-strategy-session`](skills/product-strategy-session/SKILL.md), [`positioning-statement`](skills/positioning-statement/SKILL.md), [`positioning-workshop`](skills/positioning-workshop/SKILL.md), [`press-release`](skills/press-release/SKILL.md), [`recommendation-canvas`](skills/recommendation-canvas/SKILL.md), [`swot-analysis`](skills/swot-analysis/SKILL.md), [`pestel-analysis`](skills/pestel-analysis/SKILL.md), [`pestel-delta-monitor`](skills/pestel-delta-monitor/SKILL.md), [`porters-five-forces`](skills/porters-five-forces/SKILL.md), [`ansoff-matrix`](skills/ansoff-matrix/SKILL.md), [`tam-sam-som-calculator`](skills/tam-sam-som-calculator/SKILL.md), [`business-health-diagnostic`](skills/business-health-diagnostic/SKILL.md) |
+| **Market and competitive intelligence** | 10 | [`market-landscape-scan`](skills/market-landscape-scan/SKILL.md), [`competitive-analysis-process`](skills/competitive-analysis-process/SKILL.md), [`competitive-intel-watch`](skills/competitive-intel-watch/SKILL.md), [`competitive-research-snapshot`](skills/competitive-research-snapshot/SKILL.md), [`company-intel`](skills/company-intel/SKILL.md), [`company-research`](skills/company-research/SKILL.md), [`battle-card-builder`](skills/battle-card-builder/SKILL.md), [`intel-discipline-advisor`](skills/intel-discipline-advisor/SKILL.md), [`intelligence-collection-disciplines`](skills/intelligence-collection-disciplines/SKILL.md), [`autonomous-investigation`](skills/autonomous-investigation/SKILL.md) |
+| **Delivery: PRDs, epics and user stories** | 7 | [`prd-development`](skills/prd-development/SKILL.md), [`epic-hypothesis`](skills/epic-hypothesis/SKILL.md), [`epic-breakdown-advisor`](skills/epic-breakdown-advisor/SKILL.md), [`user-story`](skills/user-story/SKILL.md), [`user-story-splitting`](skills/user-story-splitting/SKILL.md), [`user-story-mapping`](skills/user-story-mapping/SKILL.md), [`user-story-mapping-workshop`](skills/user-story-mapping-workshop/SKILL.md) |
+| **Design: pages and app screens** | 2 | [`ui-design`](claude-umbrella/extras/skills/ui-design/GUIDE.md) **(new)**, [`interactive-prototype`](claude-umbrella/extras/skills/interactive-prototype/GUIDE.md) **(new)** |
+| **Prioritization and roadmapping** | 4 | [`prioritization-advisor`](skills/prioritization-advisor/SKILL.md), [`roadmap-planning`](skills/roadmap-planning/SKILL.md), [`feature-investment-advisor`](skills/feature-investment-advisor/SKILL.md), [`incoming-request-advisor`](skills/incoming-request-advisor/SKILL.md) |
+| **Metrics, pricing and growth** | 7 | [`saas-revenue-growth-metrics`](skills/saas-revenue-growth-metrics/SKILL.md), [`saas-economics-efficiency-metrics`](skills/saas-economics-efficiency-metrics/SKILL.md), [`finance-metrics-quickref`](skills/finance-metrics-quickref/SKILL.md), [`finance-based-pricing-advisor`](skills/finance-based-pricing-advisor/SKILL.md), [`pricing-packaging-tracker`](skills/pricing-packaging-tracker/SKILL.md), [`acquisition-channel-advisor`](skills/acquisition-channel-advisor/SKILL.md), [`organic-growth-advisor`](skills/organic-growth-advisor/SKILL.md) |
+| **Stakeholders and facilitation** | 4 | [`stakeholder-identification`](skills/stakeholder-identification/SKILL.md), [`stakeholder-mapping`](skills/stakeholder-mapping/SKILL.md), [`stakeholder-engagement-advisor`](skills/stakeholder-engagement-advisor/SKILL.md), [`workshop-facilitation`](skills/workshop-facilitation/SKILL.md) |
+| **AI product work** | 3 | [`ai-shaped-readiness-advisor`](skills/ai-shaped-readiness-advisor/SKILL.md), [`agent-orchestration-advisor`](skills/agent-orchestration-advisor/SKILL.md), [`context-engineering-advisor`](skills/context-engineering-advisor/SKILL.md) |
+| **Product lifecycle and end of life** | 8 | [`product-lifecycle-plays`](skills/product-lifecycle-plays/SKILL.md), [`lifecycle-play-advisor`](skills/lifecycle-play-advisor/SKILL.md), [`eol-process`](skills/eol-process/SKILL.md), [`eol-readiness-advisor`](skills/eol-readiness-advisor/SKILL.md), [`eol-checklist`](skills/eol-checklist/SKILL.md), [`eol-message`](skills/eol-message/SKILL.md), [`eol-internal-enablement`](skills/eol-internal-enablement/SKILL.md), [`eol-stakeholder-sequence`](skills/eol-stakeholder-sequence/SKILL.md) |
+| **PM career and leadership** | 5 | [`altitude-horizon-framework`](skills/altitude-horizon-framework/SKILL.md), [`director-readiness-advisor`](skills/director-readiness-advisor/SKILL.md), [`vp-cpo-readiness-advisor`](skills/vp-cpo-readiness-advisor/SKILL.md), [`executive-onboarding-playbook`](skills/executive-onboarding-playbook/SKILL.md), [`product-sense-interview-answer`](skills/product-sense-interview-answer/SKILL.md) |
+| **Authoring new PM skills** | 2 | [`pm-skill-creator`](skills/pm-skill-creator/SKILL.md), [`skill-authoring-workflow`](skills/skill-authoring-workflow/SKILL.md) |
+
+---
+
+## What This Fork Adds
+
+| Addition | Type | What it does |
+|---|---|---|
+| [`ui-design`](claude-umbrella/extras/skills/ui-design/GUIDE.md) | Sub-skill | Turns an idea, PRD or user stories into designed pages and app screens: design brief, screen inventory traced to stories, key flows, per-screen specs with empty, loading and error states, visual direction (including Bangla-ready fonts), and a mockup on Claude's Design canvas or in HTML |
+| [`interactive-prototype`](claude-umbrella/extras/skills/interactive-prototype/GUIDE.md) | Sub-skill | Turns designs or stories into a clickable, self-contained HTML prototype with working navigation, forms and realistic sample data, presenter helpers (Restart, Show hotspots), and a usability test script |
+| [`/design-ui`](claude-umbrella/extras/workflows/design-ui.md) | Workflow | Designs pages or app screens grounded in persona, positioning and stories |
+| [`/prototype`](claude-umbrella/extras/workflows/prototype.md) | Workflow | Builds the interactive prototype and test script, designing first if needed |
+| [`/idea-to-product`](claude-umbrella/extras/workflows/idea-to-product.md) | Workflow | The end-to-end journey above, with market analysis built into the PRD |
+| [Umbrella packaging](claude-umbrella/README.md) | Build | One installable Claude skill under Claude's 200-file limit, rebuilt from the source folders by `claude-umbrella/build.py` |
+
+---
+
+## Get Started in Claude
+
+1. Download [`product-manager-skills.skill`](claude-umbrella/dist/product-manager-skills.skill).
+2. In Claude, open **Settings > Capabilities > Skills** and upload the file.
+3. If you installed individual skills from this library before, remove them so each framework exists once.
+4. In a new chat, try:
+
+```text
+/idea-to-product A food delivery app for office workers in Dhaka
+```
+
+To rebuild the package after changing a sub-skill or pulling upstream updates: `pip install pyyaml && python3 claude-umbrella/build.py`
+
+---
+
+# About the Original Library
+
+The sections below come from Dean Peters' original README and describe the upstream library, its individual skills and its other install options (Claude Code plugin, Codex, Streamlit). Links to releases point to the upstream repository.
 
 ## Why This Exists
 
